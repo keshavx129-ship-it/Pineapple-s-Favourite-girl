@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe8f1">
+<title>Pineapple's Favourite Girl 🍍</title>
+<style>
+:root{--pink:#f6b8d0;--pink2:#ffe8f1;--lav:#e8ddff;--ink:#59465b;--cream:#fffaf2;--green:#bfe6c5;--gold:#ffd978}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff0f5,#f4edff 55%,#fff8e8);display:flex;justify-content:center;padding:20px}
+button{font:inherit;cursor:pointer;border:0}
+.app{width:min(100%,620px);margin:auto}
+.panel{background:#ffffffd9;border:2px solid #fff;box-shadow:0 14px 40px #9b78a522;border-radius:28px;padding:clamp(20px,5vw,34px);text-align:center}
+.kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#bd7e9e;font-weight:800}
+h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.05;margin:12px 0;color:#c66f98}
+h2{font-size:clamp(1.35rem,5vw,1.9rem);margin:12px 0 18px}
+p{line-height:1.65}
+.duck{font-size:4.2rem;display:inline-block;filter:drop-shadow(3px 4px 0 #f2c9d8);margin:10px}
+.sub{color:#927b91}
+.primary{background:linear-gradient(135deg,#e994b7,#c7a8f5);color:white;font-weight:800;padding:14px 24px;border-radius:999px;box-shadow:0 6px 0 #b981aa;margin-top:14px}
+.primary:active{transform:translateY(3px);box-shadow:0 3px 0 #b981aa}
+.hidden{display:none!important}
+.progress{height:9px;background:#f4e4ef;border-radius:20px;overflow:hidden;margin:16px 0 24px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#ef9cbd,#bba4ef);width:0;transition:width .3s}
+.options{display:grid;gap:10px;margin:20px 0}
+.option{background:#fff8fc;border:2px solid #f4d8e6;border-radius:16px;padding:13px 15px;text-align:left;color:var(--ink);transition:.15s}
+.option:hover{border-color:#d99abd;transform:translateY(-1px)}
+.option.selected{background:#fbe3ef;border-color:#d77eaa;box-shadow:0 0 0 2px #f8d3e5}
+.option .letter{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#f4d7e5;margin-right:9px;font-weight:800;color:#a75e83}
+.note{background:#fff2f7;border:1px dashed #e6a7c2;border-radius:18px;padding:17px;margin:18px 0}
+.note strong{color:#c66f98}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.secondary{background:#f0e8fb;color:#806b9d;font-weight:800;padding:12px 20px;border-radius:999px}
+.game-wrap{background:#f6f0ff;border:3px solid white;border-radius:22px;padding:14px;margin:16px 0}
+.gamefield{height:260px;position:relative;overflow:hidden;border-radius:15px;background:
+radial-gradient(circle at 18% 18%,#fff 0 3px,transparent 4px),
+radial-gradient(circle at 75% 28%,#fff 0 3px,transparent 4px),
+linear-gradient(#dff4f5 0 62%,#ccebc9 62% 100%)}
+.cloud{position:absolute;font-size:2rem;opacity:.7}
+.cloud.one{top:20px;left:12%}.cloud.two{top:45px;right:13%}
+.duck-player{position:absolute;left:12px;bottom:38px;font-size:2.6rem;transition:left .12s, bottom .12s;z-index:2;image-rendering:pixelated}
+.fruit{position:absolute;font-size:1.7rem;filter:drop-shadow(1px 2px 0 #b58a36)}
+.fruit.f1{left:24%;bottom:92px}.fruit.f2{left:43%;bottom:45px}.fruit.f3{left:61%;bottom:110px}.fruit.f4{left:78%;bottom:60px}.fruit.f5{left:88%;bottom:145px}
+.controls{display:flex;justify-content:center;gap:12px;margin:12px}
+.control{width:58px;height:48px;border-radius:14px;background:#fff;color:#9272a9;font-size:1.35rem;box-shadow:0 3px 0 #ddcce9}
+.counter{font-weight:800;color:#9b6f9d}
+.small{font-size:.9rem}
+.footer{font-size:.8rem;color:#a58da4;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="app">
+<section id="intro" class="panel">
+  <div class="kicker">a tiny little adventure</div>
+  <div class="duck">🦆</div>
+  <h1>Pineapple's<br>Favourite Girl</h1>
+  <p class="sub">A little quiz, a few memories, and a duck with a mission. 🍍</p>
+  <div class="note">
+    <strong>Before we begin, babyyy… 💗</strong><br>
+    After answering each question, just close your eyes for a little bit and try to remember or imagine the answer. Take your time, relive those little moments and enjoy this tiny journey. ❤️
+  </div>
+  <p>Ready, my favourite girl?</p>
+  <button class="primary" onclick="startQuiz()">Let's begin! ♡</button>
+</section>
+
+<section id="quiz" class="panel hidden">
+  <div class="kicker" id="round">Round 1 · Little Memories</div>
+  <div class="progress"><span id="bar"></span></div>
+  <div class="kicker" id="qcount">Question 1 of 8</div>
+  <h2 id="question"></h2>
+  <div class="options" id="options"></div>
+  <p class="small sub" id="pickhint">Choose the answer that feels right 💕</p>
+  <button class="primary" id="next" onclick="nextQuestion()" disabled>Choose an answer</button>
+</section>
+
+<section id="memory" class="panel hidden">
+  <div class="duck">🌷</div>
+  <div class="kicker">take a tiny pause</div>
+  <h2 id="memorytitle">Close your eyes, babyyy…</h2>
+  <p id="memorytext">Take a moment and remember that little memory.</p>
+  <p class="sub small">No rush. This little moment is yours. ♡</p>
+  <button class="primary" onclick="continueQuiz()">I'm ready ♡</button>
+</section>
+
+<section id="game" class="panel hidden">
+  <div class="kicker">bonus level unlocked</div>
+  <h2>Help the little duck collect 5 pineapples! 🍍</h2>
+  <p class="sub small">Use the arrows to waddle around. On a computer, you can also use ← and →.</p>
+  <div class="counter" id="counter">Pineapples: 0 / 5</div>
+  <div class="game-wrap">
+    <div class="gamefield" id="field">
+      <span class="cloud one">☁️</span><span class="cloud two">☁️</span>
+      <span class="duck-player" id="player">🦆</span>
+      <span class="fruit f1" data-x="24">🍍</span><span class="fruit f2" data-x="43">🍍</span>
+      <span class="fruit f3" data-x="61">🍍</span><span class="fruit f4" data-x="78">🍍</span>
+      <span class="fruit f5" data-x="88">🍍</span>
+    </div>
+    <div class="controls">
+      <button class="control" onclick="moveDuck(-1)" aria-label="Move left">←</button>
+      <button class="control" onclick="moveDuck(1)" aria-label="Move right">→</button>
+    </div>
+  </div>
+  <p class="small sub">Collect them all to unlock your final surprise. 💗</p>
+</section>
+
+<section id="ending" class="panel hidden">
+  <div class="duck">🦆🍍</div>
+  <div class="kicker">you did it!</div>
+  <h1>Yayyy, babyyy! 💗</h1>
+  <p>You collected every pineapple and made it to the end.</p>
+  <div class="note">
+    <strong>To Pineapple's Favourite Girl:</strong><br>
+    This little game is just a tiny reminder that all the small moments, silly conversations and memories mean a lot. Here's to making many more, one little moment at a time. ❤️
+  </div>
+  <p class="sub">You are someone's favourite person. Always remember that. ♡</p>
+  <button class="primary" onclick="location.reload()">Play again ↻</button>
+</section>
+<div class="footer">made with lots of little pineapples 🍍</div>
+</main>
+<script>
+const questions = [
+ {round:"Round 1 · Little Memories",q:"What was the first thing Pineapple noticed about Meghduu?",a:["Her smile","Her eyes","Her way of talking","Her personality"]},
+ {round:"Round 1 · Little Memories",q:"What was Pineapple most nervous about before confessing?",a:["Getting rejected","Making things awkward","Not finding the right words","All of these"]},
+ {round:"Round 1 · Little Memories",q:"What makes the 11:11 moment so special?",a:["A random late-night conversation","Their first confession","Their first video call","A New Year wish"]},
+ {round:"Round 2 · The Meghduu Edition",q:"What would be a perfect fictional date for Meghduu?",a:["A romantic date in a K-drama world","Exploring a mysterious haunted mansion","A magical picnic under a sky full of stars","A cute Shinchan-style adventure"]},
+ {round:"Round 2 · The Meghduu Edition",q:"What is one thing Pineapple would never want Meghduu to forget?",a:["How special she is to him","How much he loves making her smile","That she can always be herself with him","All of these"]},
+ {round:"Round 2 · The Meghduu Edition",q:"If Pineapple could create one surprise just for Meghduu, what would it be?",a:["A personalised little game","A surprise box full of cute gifts","A guitar performance just for her","A whole magical world made around her"]},
+ {round:"Round 3 · One Special Day",q:"Which of these reminds you of a special day?",a:["Kinder Joy","KitKat","Flowers","A special little memory"],memory:"Close your eyes, babyyy… 🥺❤️",detail:"Remember that day from the very beginning. Every little moment, every feeling, every tiny detail. Just take a moment and relive that day. 💗"},
+ {round:"Round 3 · One Special Day",q:"If you could relive one moment from our story, which would you choose?",a:["Our first confession",'Our first "I love you"',"Our sweetest late-night conversation","A moment when we made each other feel truly special"]}
+];
+let index=0, selected=-1, collected=0, duckX=3;
+const $=id=>document.getElementById(id);
+function show(id){["intro","quiz","memory","game","ending"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function startQuiz(){show("quiz");renderQuestion()}
+function renderQuestion(){
+ const q=questions[index]; selected=-1;
+ $("round").textContent=q.round;$("qcount").textContent=`Question ${index+1} of 8`;
+ $("bar").style.width=`${index/8*100}%`;$("question").textContent=q.q;
+ $("options").innerHTML="";
+ q.a.forEach((a,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span>${a}`;b.onclick=()=>choose(i,b);$("options").appendChild(b)});
+ $("next").disabled=true;$("next").textContent=index===7?"Finish quiz ♡":"Next question ♡";
+ $("pickhint").textContent="Choose the answer that feels right 💕";
+}
+function choose(i,b){selected=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next").disabled=false}
+function nextQuestion(){
+ if(selected<0)return;
+ const q=questions[index];
+ if(index===6){$("memorytitle").textContent=q.memory;$("memorytext").textContent=q.detail}
+ else {$("memorytitle").textContent="Close your eyes, babyyy… 💗";$("memorytext").textContent=`You chose: “${q.a[selected]}”. Take a little moment to remember or imagine it. Let the memory stay with you for a bit. ♡`}
+ show("memory");
+}
+function continueQuiz(){
+ index++;
+ if(index<questions.length){show("quiz");renderQuestion()}
+ else {show("game")}
+}
+function moveDuck(dir){
+ const field=$("field"), player=$("player");
+ duckX=Math.max(2,Math.min(91,duckX+dir*5));player.style.left=duckX+"%";
+ document.querySelectorAll(".fruit:not(.gone)").forEach(f=>{
+   const fx=Number(f.dataset.x);
+   if(Math.abs(fx-duckX)<5){f.classList.add("gone");f.style.visibility="hidden";collected++;$("counter").textContent=`Pineapples: ${collected} / 5`;if(collected===5)setTimeout(()=>show("ending"),650)}
+ });
+}
+document.addEventListener("keydown",e=>{if(!$("game").classList.contains("hidden")){if(e.key==="ArrowLeft")moveDuck(-1);if(e.key==="ArrowRight")moveDuck(1)}});
+</script>
+</body>
+</html>
